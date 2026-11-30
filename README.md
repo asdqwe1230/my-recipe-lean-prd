@@ -1,32 +1,81 @@
-# lean-prd 스타터 킷
+# My Recipe — BML 기반 Lean PRD Skill 구축
 
-과제 5 "BML 기반 Lean PRD Skill 구축"의 시작점입니다. 이 폴더의 내용을 자신의 저장소 루트에 그대로 복사하세요.
+**과제 5. BML 기반 Lean PRD Skill 구축**
 
-## 들어 있는 것
+나만의 레시피 공유 플랫폼인 My Recipe를 주제로 Lean PRD를 작성하고, BML(Build-Measure-Learn) 사이클을 적용한 프로젝트입니다.
 
-| 경로 | 상태 | 할 일 |
-|---|---|---|
-| `.claude/skills/lean-prd/SKILL.md` | **스켈레톤 (TODO)** | 완성 — Part A-1 |
-| `.claude/skills/lean-prd/references/*.md` | 완성 | 읽고, 최소 1개를 자신의 도메인에 맞게 보강 — Part A-2 |
-| `.claude/skills/lean-prd/assets/prd-templates/*.md` | 완성 | 필요 시 열 추가 가능 (필수 헤딩은 유지) |
-| `.claude/skills/lean-prd/scripts/validate_prd.py` | 완성 | `CUSTOM_RULES`에 규칙 2개 이상 추가 — Part A-3 |
-| `.github/ISSUE_TEMPLATE/experiment.md` | 완성 | 강의 Section 08 템플릿. Part C 실험을 Issue로 등록 |
-| `.github/workflows/validate-prd.yml` | 완성 | (가점) 그대로 두면 PR마다 검증 실행 |
-| `docs/prd/` | 비어 있음 | Skill이 생성 — Part B |
+## 1. 프로젝트 소개
 
-## 권장 순서
+My Recipe는 사용자가 보유한 식재료를 바탕으로 요리를 검색하고, 원하는 레시피를 즐겨찾기에 저장할 수 있는 레시피 플랫폼입니다.
 
-1. `references/bml-cycle.md`를 먼저 읽는다. SKILL.md의 "왜 이 순서인가"는 여기서 나온다.
-2. `references/prd-section-guide.md`로 12개 파일의 규격을 파악한다.
-3. `SKILL.md`의 TODO를 위에서부터 채운다. 각 TODO에는 "무엇을"과 "왜"가 모두 필요하다.
-4. Claude Code를 열고 아이디어를 한 줄 입력해 본다. Skill이 트리거되지 않으면 `description`을 고친다.
-5. `python3 .claude/skills/lean-prd/scripts/validate_prd.py docs/prd`가 통과할 때까지 Skill 지시문을 고친다 — PRD 파일을 직접 고치는 것이 아니라 **Skill을 고쳐서 다시 생성**하는 것이 이 과제의 핵심이다.
+이번 프로젝트에서는 아이디어를 구체적인 제품 요구사항으로 정리하고, MVP를 구현한 뒤 가상 사용자 시뮬레이션을 통해 초기 가설을 검토했습니다.
 
-## Skill 인식 확인
+## 2. 주요 기능
 
-```bash
-claude
-> /lean-prd
+- 레시피 목록 조회
+- 요리명 및 보유 재료 검색
+- 레시피 상세 정보 확인
+- 즐겨찾기 등록 및 관리
+- LocalStorage 기반 사용자 행동 이벤트 기록
+
+## 3. 기술 스택
+
+| 구분 | 기술 |
+|---|---|
+| Frontend | HTML, CSS, JavaScript |
+| 데이터 저장 | LocalStorage |
+| 문서 작성 | Markdown |
+| 자동 검증 | Python |
+| 버전 관리 | Git, GitHub |
+| 자동화 | GitHub Actions |
+
+## 4. 프로젝트 구성
+
+- `.claude/skills/lean-prd/`: Lean PRD Agent Skill 및 템플릿, 참고 자료
+- `docs/prd/`: 제품 기획 및 PRD 문서 12개
+- `docs/skill-session.md`: Skill 제작 및 실행 과정 기록
+- `app/`: My Recipe 웹 애플리케이션
+- `experiments/cycle-1/`: BML Cycle 1 실험 자료
+- `scripts/validate_prd.py`: PRD 자동 검증 스크립트
+- `RETROSPECTIVE.md`: 프로젝트 회고
+- `CHANGELOG.md`: 변경 이력
+
+## 5. PRD 자동 검증
+
+다음 명령어로 PRD 문서의 구조와 사용자 정의 규칙을 검증할 수 있습니다.
+
+```powershell
+python -X utf8 scripts/validate_prd.py docs/prd --strict
 ```
 
-슬래시 명령이 뜨지 않으면 `.claude/skills/lean-prd/SKILL.md`의 frontmatter(`name`, `description`)가 올바른 YAML인지 확인하세요.
+최종 검증 결과:
+
+- FAIL: 0
+- WARN: 0
+- OK: 13
+
+## 6. BML 실험 결과
+
+Cycle 1에서는 가상 사용자 5명의 피드백을 시뮬레이션하여 초기 가설을 검토했습니다.
+
+- 재료 검색 어려움 경험률: 80%
+- 검색 완료율: 80%
+- 즐겨찾기 사용률: 60%
+- 초기 판단: Persevere
+
+※ 위 수치는 실제 사용자 조사 결과가 아닌 가상 사용자 시뮬레이션 데이터입니다. 실제 시장 검증을 의미하지 않습니다.
+
+## 7. 프로젝트 진행상의 한계
+
+- Claude Code에서 Skill을 직접 호출하지 않고 ChatGPT와 VS Code를 활용해 제작 및 검토했습니다.
+- BML Cycle 1은 실제 사용자 테스트가 아닌 가상 사용자 시뮬레이션으로 진행했습니다.
+- 실제 사용자 피드백을 통한 가설 검증은 향후 진행할 과제입니다.
+
+## 8. 실행 방법
+
+프로젝트를 내려받은 후 `app/index.html`을 브라우저에서 열거나 VS Code의 Live Server를 이용해 실행할 수 있습니다.
+
+---
+
+**프로젝트:** My Recipe  
+**과제:** Week 18 - 과제 5. BML 기반 Lean PRD Skill 구축
