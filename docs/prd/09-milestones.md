@@ -52,14 +52,23 @@ My Recipe는 총 4개의 마일스톤으로 진행한다. 초기에는 고객의
 
 ## 3. GitHub 매핑
 
-| 마일스톤 | GitHub Milestone | 주요 작업 |
+| 마일스톤 ID | GitHub Milestone | 연결된 GitHub Issue |
 |---|---|---|
-| MS0 | Problem Validation | 사용자 인터뷰와 문제 검증 |
-| MS1 | Search MVP | 레시피 검색 및 상세 화면 개발 |
-| MS2 | Core Feature Validation | 즐겨찾기와 공유 의향 검증 |
-| MS3 | Analysis and Improvement | 결과 분석 및 개선 |
+| MS0 | MS0 — 문제 및 고객 검증 | [MS0] H1 문제 및 고객 검증 |
+| MS1 | MS1 — 검색 MVP 개발 | [MS1] H2 레시피 검색 MVP 검증 |
+| MS2 | MS2 — 핵심 기능 검증 | [MS2] H3 즐겨찾기 및 H4 공유 의향 검증 |
+| MS3 | MS3 — 결과 분석 및 개선 | [MS3] BML Cycle 1 결과 분석 및 최종 의사결정 |
 
-GitHub Issues에는 각 마일스톤의 작업을 등록하고, 진행 상태를 Project에서 관리한다.
+### GitHub Projects 관리
+
+- Project 이름: My Recipe — BML Project Board
+- 관리 대상: MS0~MS3에 연결된 GitHub Issue 4개
+- 진행 상태: Todo / In Progress / Done
+- 현재 진행 상태: 4개 Issue 모두 In Progress
+
+각 마일스톤의 작업은 GitHub Issues에 등록하고,
+GitHub Projects를 통해 진행 상황을 관리한다.
+실제 사용자 검증이 완료되지 않은 작업은 완료 처리하지 않는다.
 
 ## 4. 일정
 
