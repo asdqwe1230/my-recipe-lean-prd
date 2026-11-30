@@ -1,0 +1,7 @@
+
+participant_id,ingredient_search_difficulty,search_completed,favorite_used,detail_satisfaction,additional_feedback
+P01,어려움,Yes,Yes,만족,보유 재료로 요리를 찾는 기능이 편리함
+P02,어려움,Yes,Yes,만족,재료 검색 결과가 다양하면 더 좋겠음
+P03,보통,Yes,No,보통,레시피 사진과 조리 과정이 더 자세했으면 좋겠음
+P04,어려움,No,No,불만족,검색 결과가 원하는 요리와 정확히 일치하지 않음
+P05,어려움,Yes,Yes,만족,즐겨찾기로 자주 보는 레시피를 저장할 수 있어 좋음

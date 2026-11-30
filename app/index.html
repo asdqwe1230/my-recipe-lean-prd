@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Recipe - 나만의 레시피</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <h1>🍳 My Recipe</h1>
+            <p>오늘은 어떤 요리를 만들어 볼까요?</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="search-section">
+            <h2>나에게 맞는 레시피 찾기</h2>
+            <p>요리 이름이나 가지고 있는 재료를 검색해 보세요.</p>
+
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="search-input"
+                    placeholder="예: 계란, 김치, 볶음밥"
+                >
+                <button id="search-button">검색</button>
+            </div>
+
+            <button id="all-button" class="filter-button active">
+                전체 레시피
+            </button>
+            <button id="favorite-button" class="filter-button">
+                ♥ 즐겨찾기
+            </button>
+        </section>
+
+        <section class="recipe-section">
+            <h2 id="list-title">전체 레시피</h2>
+            <div id="recipe-list" class="recipe-grid"></div>
+            <p id="empty-message" class="empty-message" hidden>
+                검색 결과가 없습니다.
+            </p>
+        </section>
+
+        <section id="recipe-detail" class="detail-section" hidden>
+            <button id="close-detail" class="close-button">
+                목록으로 돌아가기
+            </button>
+            <div id="detail-content"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>My Recipe | 나만의 레시피 공유 플랫폼</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
